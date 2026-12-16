@@ -1129,7 +1129,7 @@ body.clean #nightEnter,body:has(#manual:not([hidden])) #nightEnter,body:has(#pla
 <script>// 分享入口只读取本站发布的固定资源，不读取分享链接里的参数。
 (function(){
 'use strict';
-var el=function(id){return document.getElementById(id)},gate=el('gate'),state='boot',loaded=[],params=[["village-8ea6af3c0e.json",3251882],["terrain-7a0bb0395c.json",3271720],["water-9abb2fe1c7.json",2885633],["roads-9a51896371.json",3937626],["details-3d37783072.json",1113754],["textures-d2376d7466.json",3258712]],pack={},running=[],total=0,wait=0;
+var el=function(id){return document.getElementById(id)},gate=el('gate'),state='boot',loaded=[],params=[["village-2bf8bd50ca.json",3251900],["terrain-09997f2018.json",3271774],["water-00e02d5693.json",2885651],["roads-d888f5fd03.json",3937662],["details-cf8c3453e7.json",203291],["preview-ecf041503a.json",118920]],pack={},running=[],total=0,wait=0;
 var wx=/MicroMessenger/i.test(navigator.userAgent);
 var browserTip=wx?'点微信右上角「…」，选择在浏览器打开。':'请在新版 Safari 或 Chrome 中打开。';
 var problem='游戏资源加载中断，请检查网络后重试。';
@@ -1137,7 +1137,7 @@ var graphics='当前窗口未能启动 3D 画面。';
 function stop(msg){
  if(state==='error')return;
  state='error';clearTimeout(wait);
- running.forEach(function(x){if(x.readyState!==4)x.abort()});
+ running.forEach(function(x){if(x&&x.readyState!==4)x.abort()});
  gate.hidden=false;gate.classList.add('error');el('trouble').hidden=false;el('entering').hidden=true;
  el('why').textContent=msg+browserTip;el('hint').textContent='';el('world').style.visibility='hidden';
 }
@@ -1162,32 +1162,63 @@ if(!Image.prototype.decode)Image.prototype.decode=function(){var im=this;return 
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
  r=Math.min(Number(r)||0, w/2, h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()
 };
-var count=0;
-function update(){
- var sum=loaded.reduce(function(a,b){return a+b},0),p=Math.min(Math.floor(sum*100/total),99);
- el('grow').firstElementChild.style.transform='scaleX('+(p/100)+')';
- el('say').textContent='载入山村  '+p+'%';
+
+// 数据和引擎同时请求。两者都就绪后再交给场景，慢请求只重试自己的文件。
+var count=0,engineReady=false,release,engine="festival-c65edc073d.js";
+window.villageParts=new Promise(function(ok){release=ok});
+function watchdog(){
+ clearTimeout(wait);
+ if(document.hidden||(state!=='boot'&&state!=='build'))return;
+ wait=setTimeout(function(){
+  if(!document.hidden)stop(state==='build'?'场景准备超时。':problem)
+ },state==='boot'?150000:100000)
 }
-function build(){
+document.addEventListener('visibilitychange',watchdog);window.addEventListener('pageshow',watchdog);
+function progress(){
  if(state!=='boot')return;
- state='build';el('say').textContent='正在铺开村巷…';el('grow').firstElementChild.style.transform='scaleX(1)';
- window.villageParts=pack;pack=null;running=[];
- var script=document.createElement('script');script.src="festival-0a2b1d37c0.js";script.onerror=function(){stop(problem)};
- wait=setTimeout(function(){if(state==='build'&&!document.hidden)stop('场景准备超时。')},100000);document.body.appendChild(script)
+ var sum=loaded.reduce(function(a,b){return a+b},0);
+ var percent=Math.min(94,Math.floor(sum/total*86)+(engineReady?8:0));
+ el('grow').firstElementChild.style.transform='scaleX('+(percent/100)+')';
+ el('say').textContent='载入山村  '+percent+'%';
+ if(count===params.length&&engineReady){
+  state='build';el('say').textContent='正在铺开村巷…';
+  release(pack);pack=null;release=null;running=[];watchdog()
+ }
 }
-params.forEach(function(f,i){loaded[i]=0;total+=f[1]});
-params.forEach(function(f,i){
- var req=new XMLHttpRequest();running.push(req);
- req.open('GET',f[0]);req.timeout=120000;
- req.onprogress=function(e){loaded[i]=Math.min(e.loaded,f[1]);update()};
- req.onerror=req.ontimeout=function(){stop(problem)};
+function getEngine(attempt){
+ if(state!=='boot')return;
+ var script=document.createElement('script');script.src=engine;
+ script.onerror=function(){
+  script.remove();
+  if(!attempt)setTimeout(function(){getEngine(1)},550);else stop(problem)
+ };
+ script.onload=function(){engineReady=true;progress()};
+ document.body.appendChild(script)
+}
+function request(f,i,attempt){
+ if(state!=='boot')return;
+ var req=new XMLHttpRequest();running[i]=req;
+ req.open('GET',f[0]);req.timeout=60000;
+ function retry(){
+  if(state!=='boot')return;
+  if(attempt||req.status&&req.status<500&&req.status!==408&&req.status!==429){stop(problem);return}
+  setTimeout(function(){request(f,i,1)},600)
+ }
+ req.onprogress=function(e){loaded[i]=Math.max(loaded[i],Math.min(e.loaded,f[1]));progress()};
+ req.onerror=req.ontimeout=retry;
  req.onload=function(){
   if(state!=='boot')return;
-  if(req.status!==200){stop(problem);return}
-  try{var obj=JSON.parse(req.responseText);Object.keys(obj).forEach(function(k){pack[k]=obj[k]})}catch(e){stop(problem);return}
-  loaded[i]=f[1];update();if(++count===params.length)build()
+  if(req.status!==200){retry();return}
+  try{
+   var obj=JSON.parse(req.responseText);
+   Object.keys(obj).forEach(function(k){pack[k]=obj[k]})
+  }catch(e){stop(problem);return}
+  running[i]=null;loaded[i]=f[1];count++;progress()
  };
  req.send()
-});
+}
+params.forEach(function(f,i){loaded[i]=0;total+=f[1]});
+watchdog();getEngine(0);
+params.forEach(function(f,i){request(f,i,0)});
 })();
 </script></body></html>
