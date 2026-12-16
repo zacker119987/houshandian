@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; font-src data:">
+<title>后山店 · 守灯夜｜三境篇</title>
+<meta name="description" content="浙江东阳后山店，提灯入村。漫游四季村巷，挑战三关四位首领。">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132940'/%3E%3Cellipse cx='16' cy='15' rx='11' ry='10' fill='%23ff9956'/%3E%3Cpath d='M10 4h12M10 25h12M16 26v4' stroke='%23ffe599' stroke-width='2'/%3E%3C/svg%3E"><meta name="theme-color" content="#0b2228"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fffdf4;--line:#ffffff3e;--ink:#1b302a;--pad:clamp(20px,3.2vw,66px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--paper)}
+[hidden]{display:none!important}
+body{margin:0;background:#9ab3b8;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+#world,#tint,#hud{position:fixed;width:100%;height:100%;inset:0}
+#world{cursor:grab;outline:0;touch-action:none}#world:active{cursor:grabbing}
+#tint{pointer-events:none;background:linear-gradient(180deg,#0c292e47,transparent 21%,transparent 71%,#0b211f7a),radial-gradient(ellipse 95% 87% at 50% 50%,transparent 60%,#19282132)}
+body.clean #hud,body.clean #tint{opacity:0;pointer-events:none}body.clean #hud *{pointer-events:none!important}
+#hud,#tint{transition:opacity .32s}#hud{pointer-events:none}#hud button,#hud section,#hud nav{pointer-events:auto}
+button{font:inherit;color:inherit;border:none;outline:0;padding:0;white-space:nowrap;background:none;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:24px;cursor:pointer;transition:background .2s,color .2s}
+button:hover,button:focus-visible{background:#ffffff2c}button:focus-visible{outline:2px solid #fff6be}
+svg{height:19px;width:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#identity{position:absolute;top:var(--pad);left:var(--pad);text-shadow:0 2px 14px #12373093}
+#identity small{font-size:12px;letter-spacing:.29em;font-weight:550;display:block}
+h1{margin:5px 0 0;font:600 clamp(34px,3.7vw,63px)/1.14 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.09em;display:flex;align-items:center}
+h1 i{display:block;font:500 .27em/1.2 "Songti SC",serif;letter-spacing:.07em;background:#a74734e8;padding:.22em .15em;border:1px solid #faf2dfcc;writing-mode:vertical-rl;margin-left:6px;text-shadow:none;border-radius:3px}
+.glass{background:rgba(19,38,33,.62);border:1px solid #ffffff32;box-shadow:0 5px 20px #0c1b2317;backdrop-filter:blur(18px) saturate(1.16);-webkit-backdrop-filter:blur(18px) saturate(1.16)}
+#tools{position:absolute;top:var(--pad);right:var(--pad);display:flex;gap:9px}
+#tools button{width:42px;height:42px}#tools button:hover{background:#1d3939be}
+button[aria-pressed=true],#tools button[aria-pressed=true]{color:var(--ink);background:#fffcef}
+#tools button[aria-pressed=true] #mute{display:none}#audio[aria-pressed=false] #tunes{display:none}
+#compass{position:absolute;top:var(--pad);left:50%;transform:translateX(-50%);display:grid;justify-items:center;text-shadow:0 1px 7px #0926289c}
+#compass strong{font:500 14px/1.4 -apple-system,sans-serif;letter-spacing:.11em}
+#ruler{margin-top:4px;width:214px;height:16px;mask-image:linear-gradient(90deg,transparent,black 25%,black 75%,transparent);background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 10px) left top/100% 5px repeat-x,repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 50px) left top/100% 9px repeat-x}
+#ruler:after{content:"";position:absolute;background:#ffe1a0;width:3px;height:13px;left:calc(50% - 1.5px);border-radius:3px}
+#mode{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--pad);border-radius:31px;display:flex;padding:5px;gap:3px}
+#mode button{font-size:14px;height:44px;padding:0 21px;letter-spacing:.04em;font-weight:550}
+#mapBox{position:absolute;left:var(--pad);bottom:var(--pad);display:grid;justify-items:center;gap:11px}
+#mapBtn{width:138px;height:138px;border:2px solid #fffcf1cc;background:#213629;border-radius:50%;box-shadow:0 4px 20px #121d1870;overflow:hidden}
+#mini{display:block;width:100%;height:100%}
+#where{padding:8px 15px;letter-spacing:.06em;font-weight:550}#where svg{height:16px;width:16px}
+#tips{position:absolute;bottom:var(--pad);right:var(--pad);text-align:right;font-size:12px;text-shadow:0 1px 6px #061f18;line-height:2.05;letter-spacing:.05em}
+#tips b{font-weight:600;color:#fff9d5}#alt{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.06em}
+#places,#manual{position:absolute;bottom:calc(var(--pad) + 65px);left:var(--pad);border-radius:19px;padding:16px;width:300px;max-height:calc(100% - 125px);overflow:auto;touch-action:pan-y;background:#152b28e8}
+#manual{width:min(383px,100% - 32px);top:calc(var(--pad) + 57px);right:var(--pad);left:auto;bottom:auto;max-height:calc(100% - 165px)}
+h2{font:600 24px/1.4 "Songti SC",serif;margin:5px 4px 14px;letter-spacing:.12em}
+#places button.place,#manual button.row{width:100%;padding:13px 7px;border-radius:6px;border-top:1px solid #fff2;justify-content:space-between;text-align:left;letter-spacing:.05em}
+#places button.place span{opacity:.72;font-size:12px}#places button.place strong{font-weight:550}
+.close{position:absolute;right:13px;top:17px;height:34px;width:34px;font-size:23px}
+#manual p{margin:10px 4px;color:#fff9eb;font-size:13px;line-height:1.85}
+#manual small{display:block;color:#cad6ce;padding:10px 4px 0;font-size:11.5px;line-height:1.7;user-select:text}
+#toast{position:absolute;bottom:calc(var(--pad) + 77px);left:50%;transform:translateX(-50%);max-width:90vw;padding:8px 17px;border-radius:17px;transition:opacity .3s;opacity:0;text-align:center;white-space:nowrap}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#27443d;background:#f5f1e6;z-index:15;transition:opacity .42s}
+#loading b{font:600 44px/1.6 "Songti SC",serif;letter-spacing:.16em}
+#loading span{font-size:13px;letter-spacing:.12em;max-width:85vw}
+#loading span:before{content:"";display:block;width:44px;height:2px;background:#a4462f;margin:13px auto 20px}
+#stick,#rise,#drop{display:none}
+#leave{position:absolute;inset:0;z-index:6;border-radius:0;pointer-events:none;background:transparent}
+@media(max-width:980px){#tips{display:none}#mapBtn{width:106px;height:106px}#mode button{padding:0 15px}}
+@media(pointer:coarse),(max-width:720px){
+ :root{--pad:16px}
+ #stick{display:grid;position:absolute;bottom:95px;left:24px;width:96px;height:96px;border-radius:50%;border:1px solid #fff9;background:#17262637;place-items:center;touch-action:none}
+ #thumb{display:block;width:40px;height:40px;border-radius:50%;background:#fffdf3ad;pointer-events:none}
+ #rise,#drop{display:flex;position:absolute;right:19px;bottom:153px;width:45px;height:45px;font-size:25px;touch-action:none}
+ #drop{bottom:98px}#compass,#tips{display:none}
+ #mapBox{top:calc(var(--pad) + 79px);bottom:auto;justify-items:start}
+ #mapBtn{width:80px;height:80px}#where{font-size:12px;padding:6px 11px}
+ #tools{gap:4px}#tools button{width:34px;height:34px}#tools svg{height:17px}
+ #identity small{font-size:10px}h1{font-size:30px}
+ #mode button{height:38px;padding:0 12px;font-size:13px;gap:5px}#mode svg{width:16px}
+ #toast{bottom:232px;font-size:12px;white-space:normal;width:max-content}
+ #places,#manual{max-height:calc(100% - 152px);width:min(314px,100% - 32px)}
+}
+@media(max-height:535px){#mapBtn,#tips,#compass{display:none}#mapBox{top:15px;left:42%}#identity small{display:none}#stick{bottom:22px}#rise{bottom:78px}#drop{bottom:22px}#toast{bottom:80px}}
+#photo{position:fixed;inset:0;display:flex;flex-direction:column;background:#0d1a1afa;gap:18px;align-items:center;justify-content:center;z-index:8}
+#photo img{max-width:94vw;max-height:77vh;user-select:auto;-webkit-user-select:auto}
+#photo div{display:flex;gap:14px;align-items:center}
+#photo a,#photo button{color:white;text-decoration:none;padding:10px 20px;border-radius:28px;border:1px solid #fff8}
+#photo a{background:#fffbeb;color:#163032}
+@media(max-width:389px){#tools{gap:3px}#tools button{width:31px;height:31px}#tools #full{display:none}}
+#atlas{display:block;width:100%;height:auto;cursor:crosshair;border-radius:10px;touch-action:pan-y}
+.legend{margin:8px 2px 12px;text-align:center;color:#d7dfd4;font-size:12px}
+.legend em{color:#e47e46;font-style:normal}.legend i{color:white;font-style:normal}
+#places button#roam{background:#ede1ba;color:#283629;padding:10px 11px;margin:5px 0 12px;border:0;border-radius:9px}
+#places{width:min(360px,100% - 30px);overscroll-behavior:contain}
+#places button.place{padding:10px 6px}
+#places h2{margin-bottom:12px}
+#seasons{position:absolute;right:var(--pad);top:calc(var(--pad) + 54px);border-radius:28px;padding:4px;display:flex;gap:2px;background:rgba(19,38,33,.72)}
+#seasons button{height:35px;gap:5px;min-width:56px;font-weight:600;font-family:"Songti SC",serif;font-size:16px}
+#seasons svg{height:17px;width:17px}
+#seasons button[aria-pressed=true]{color:#263d32}
+#seasons [data-season="0"][aria-pressed=true]{background:#ffded7}
+#seasons [data-season="1"][aria-pressed=true]{background:#ceebbc}
+#seasons [data-season="2"][aria-pressed=true]{background:#ffe3ac}
+#seasons [data-season="3"][aria-pressed=true]{background:#dcf4ff}
+#mode button{padding:0 clamp(10px,1.15vw,20px);gap:7px}
+#mode #tour{margin-left:6px}
+#mode #tour:before{content:"";position:relative;left:-13px;height:19px;border-left:1px solid #ffffff61}
+#mode #tour[aria-pressed=true]:before{display:none}
+#brake{display:none}
+#manual,#places{z-index:6}
+#places .legend{font-size:11px}.legend u{color:#84d7c3;text-decoration:none}
+#rideInfo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--pad) + 64px);padding:6px 16px;font-size:12px;border-radius:21px;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#toast{z-index:8;bottom:calc(var(--pad) + 115px)}
+@media(max-width:1120px){#tips{display:none}}
+@media(max-width:895px){#mode{left:auto;right:var(--pad);transform:none}#mode button{padding:0 12px}#mode svg{display:none}#rideInfo{left:auto;transform:none;right:var(--pad)}}
+@media(max-width:720px),(pointer:coarse){
+ #mode{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100% - 22px));border-radius:20px;gap:1px;padding:4px}
+ #mode button{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;padding:3px 0;height:53px;font-size:12px;border-radius:16px;letter-spacing:0}
+ #mode svg{display:block;height:19px;width:19px}
+ #mode #tour{margin:0;flex:1.22}#mode #tour:before{display:none}
+ #seasons{top:calc(var(--pad) + 46px);gap:1px;padding:3px}
+ #seasons button{height:33px;font-size:15px;min-width:44px;gap:3px}
+ #seasons svg{height:14px;width:14px}
+ #brake{touch-action:none;display:flex;position:absolute;right:22px;bottom:115px;font-size:15px;width:63px;height:63px;border-radius:50%;background:#50291f9c;border:1px solid #fff8}
+ #brake:active{background:#b03e2f}
+ #rideInfo{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--pad) + 70px);font-size:11px;padding:4px 10px}
+ #stick{left:17px;bottom:120px;width:86px;height:86px}
+ #toast{bottom:222px} #places{bottom:calc(var(--pad) + 74px)}
+}
+@media(max-height:535px){#seasons{top:56px}#mode{width:min(54vw,470px)}#stick{bottom:18px}#brake{bottom:34px}#toast{bottom:104px}}
+@media(max-width:360px){#mode button{font-size:10.5px}#tools button{width:28px}#seasons button{min-width:38px}}
+#rideInfo{top:calc(var(--pad) + 43px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);background:#182f2ba8}
+#mode:has(#scooter[aria-pressed=true]),#mode:has(#bike[aria-pressed=true]),#mode:has(#car[aria-pressed=true]){bottom:clamp(9px,1.4vh,20px)}
+#roam[aria-pressed=true]{box-shadow:0 0 0 2px #9ae1ad inset}
+@media(max-width:720px),(pointer:coarse){#rideInfo{top:calc(var(--pad) + 94px);left:auto;right:var(--pad);transform:none}}
+@media(max-height:490px){#rideInfo{display:none}}
+#mapLayers{display:flex;gap:2px;padding:4px;border-radius:20px;background:#0e1e1c70;margin:0 0 9px}
+#mapLayers button{flex:1;min-height:31px;font-size:13px}
+#places.hasImage{width:min(540px,100% - 30px)}
+#mapNote{font-size:11px;line-height:1.5;color:#e1e8dc;text-align:center;margin:7px 0}
+#places .legend{margin-bottom:10px}
+@media(max-height:535px){
+ #mapBox{bottom:auto;top:var(--pad);left:46%;transform:translateX(-50%);gap:0}
+ #where{height:34px;padding:5px 12px;font-size:12px;gap:4px}
+ #tools{gap:5px}#tools button{width:34px;height:34px}#tools svg{height:18px}
+ #seasons{top:calc(var(--pad) + 42px)}
+ #seasons button{height:30px;min-width:42px;font-size:14px}
+ #seasons svg{height:14px;width:14px}
+ #mode{left:50%;right:auto;transform:translateX(-50%);width:min(58vw,510px);padding:4px;gap:0}
+ #mode button{flex:1;height:36px;min-width:0;gap:0;font-size:12px;padding:0;letter-spacing:0}
+ #mode #tour{margin-left:0;flex:1.24}#mode #tour:before,#mode svg{display:none}
+ #places,#manual{bottom:68px;max-height:calc(100% - 78px)}
+ #toast{bottom:72px;white-space:normal;min-width:min(295px,65vw);font-size:12px}
+}
+@media(max-height:535px) and (max-width:695px){
+ #identity h1{font-size:22px}#mapBox{left:42%}#where{padding:5px 9px;font-size:11px}
+ #tools #full{display:none}#mode{width:calc(100vw - 202px)}
+ #mode button{font-size:10.5px}#stick{width:69px;height:69px}
+}
+@media(max-width:585px){#toast{white-space:normal;width:max-content;max-width:76vw;font-size:12px}}
+#verifyMap{position:absolute;top:calc(var(--pad) + 106px);right:var(--pad);height:36px;padding:0 15px;font-size:13px;background:#172f2ed9;letter-spacing:.05em}
+#verifyMap b{color:#fae6b2;font-size:12px}#verifyMap svg{width:17px;height:17px}
+@media(max-width:720px),(pointer:coarse){#verifyMap{top:calc(var(--pad) + 94px);padding:0 12px;height:31px;font-size:12px}#verifyMap b{display:none}#rideInfo{top:calc(var(--pad) + 131px)}}
+@media(max-height:535px){#verifyMap{display:none}}
+#phaseBar{position:absolute;top:calc(var(--pad) + clamp(81px,7vw,101px));left:var(--pad);padding:12px;border-radius:16px;background:#152e29da;box-shadow:0 1px 4px #14291b19,0 10px 32px #14291b21;backdrop-filter:blur(18px)}
+#phaseName{font:600 14px/1.5 "PingFang SC",sans-serif;letter-spacing:.08em;color:#ffebbc;margin:0 0 8px}
+#phaseBar button,#flat{font-size:12px;min-height:30px;padding:3px 7px}
+#spotsRow,#pair{display:flex;align-items:center;gap:4px}
+#pair button:first-child{flex:1;background:#f7ebcb;color:#19332d;font-weight:bold}
+#pair button:last-child{min-width:54px}
+#pair button:last-child[aria-pressed=true]{background:#345f51;color:#fff}
+#spotsRow{margin:10px -4px -4px;border-top:1px solid #ffffff25;padding-top:4px;gap:0}
+#phaseBar #spotsRow button{padding:2px 5px;flex:1}
+#phaseBar button:hover,#flat:hover{background:#628372}
+#flat{position:absolute;right:calc(var(--pad) + 143px);top:calc(var(--pad) + 106px);height:36px;padding-inline:13px;background:#16352ee8}
+.phasePin{position:absolute;left:0;top:0;border-radius:7px;background:#1a3832e8;color:#fff6d8;padding:5px 9px;white-space:nowrap;font-size:12px;box-shadow:0 2px 5px #0002,0 7px 16px #17261c2b;pointer-events:none}
+.phasePin:after,.phasePin:before{position:absolute;content:"";left:50%;background:#ffe0a5}
+.phasePin:before{top:100%;width:1px;height:21px}
+.phasePin:after{top:calc(100% + 18px);width:6px;height:6px;border-radius:50%;transform:translateX(-3px);box-shadow:0 0 0 2px #344937}
+@media(max-width:720px),(pointer:coarse){#phaseBar{top:calc(var(--pad) + 72px);padding:8px 9px;border-radius:12px}#phaseName{font-size:11px;margin:0 0 6px}#mapBtn{display:none}#mapBox{top:calc(var(--pad) + 157px)}#phaseBar #spotsRow{display:none}#flat{top:calc(var(--pad) + 131px);right:var(--pad);height:31px}#rideInfo:not([hidden])~#flat{display:none}#phaseBar button{padding:1px 6px;font-size:11px}#phaseBar #pair button:last-child{min-width:38px}}
+@media(max-height:535px){#phaseBar{top:calc(var(--pad) + 48px);padding:6px 9px}#phaseName{font-size:11px;margin:0 0 4px}#phaseBar #spotsRow{display:none}#flat{display:none}#mapBox{top:var(--pad)}}
+@media(max-width:355px){#phaseBar{top:calc(var(--pad) + 86px)}#mapBox{top:calc(var(--pad) + 168px)}}
+@media(max-width:720px),(pointer:coarse){#identity h1 i{font-size:9px;line-height:1}#identity h1{margin-top:2px}}
+@media(min-width:721px) and (max-width:1120px){#phaseBar{top:calc(var(--pad) + 88px)}}
+@media(max-height:535px){#phaseBar{top:calc(var(--pad) + 61px)}#identity h1{margin-top:0;font-size:24px}}
+@media(min-width:721px) and (max-height:575px){#mapBtn{display:none}}
+
+</style>
+<style>#nightEnter,#nightApp{--gold:#ffdb93;--glass:rgba(8,25,38,.84);--rim:1px solid #fed89a59;--serif:"Songti SC","STSong",serif;--ns:0 1px 4px #04101a45,0 8px 30px #01081838;--padN:clamp(16px,2.35vw,40px)}
+#nightEnter{position:fixed;right:var(--pad);top:calc(var(--pad) + 153px);z-index:2;background:linear-gradient(115deg,#8b3421,#b84523);border:1px solid #ffdaa482;color:#fff2d8;font:600 15px/1.4 "PingFang SC",sans-serif;letter-spacing:.075em;box-shadow:var(--ns);height:42px;padding:0 20px;transition:.2s}
+#nightEnter:hover{background:#b94b28;transform:translateY(-2px)}#nightEnter svg{height:23px;width:23px;color:#ffe6a5}
+body.clean #nightEnter,body:has(#manual:not([hidden])) #nightEnter,body:has(#places:not([hidden])) #nightEnter,body:has(#photo:not([hidden])) #nightEnter,body.nGame #nightEnter,body.nGame #hud>*:not(#stick){display:none!important}body.nGame #world{cursor:crosshair}
+#nightApp{position:fixed;inset:0;z-index:5;pointer-events:none;color:#fff7e1;text-shadow:0 1px 4px #00101caa;font:14px/1.5 "PingFang SC",system-ui,sans-serif}
+#nightApp button,#nightApp #nCurtain{pointer-events:auto;touch-action:manipulation}#nightApp button{border-radius:10px;transition:background .18s ease,border-color .18s ease}
+#nightApp button:active{transform:scale(.97)}#nightApp button:disabled{cursor:auto;opacity:.48}
+#nightPlay,#nHaze,#symbols,#nCurtain{position:absolute;inset:0;width:100%;height:100%}#nHaze{box-shadow:inset 0 0 55px 10px var(--hurt,transparent);background:linear-gradient(#01112370,transparent 24%,transparent 74%,#030d1a85)}
+.nPlate,#nItems,#nActions button,#nFire,#nReload,#nInteract{background:var(--glass);border:var(--rim);box-shadow:var(--ns);backdrop-filter:blur(10px)}
+.nPlate{position:absolute;left:var(--padN);width:268px;border-radius:5px 17px 17px 5px;border-left:3px solid var(--gold);padding:14px 18px}
+#nGoal{top:var(--padN)}#nChapter{color:var(--gold);font:700 20px/1.2 var(--serif);letter-spacing:.09em}#nMission{margin:8px 0 10px;font-size:14px}#nCount{font-size:12px;color:#d1e8ea;margin-top:7px;letter-spacing:.015em}
+#nTrack,.nHP,.nFuel,#nBoss>div:last-child{height:4px;background:#ffffff23;border-radius:4px;overflow:hidden}
+#nTrack i,.nHP i,.nFuel i,#nBoss i{display:block;height:100%;background:#ffd797;transition:width .12s linear}
+#nActions{position:absolute;top:var(--padN);right:var(--padN);display:flex;gap:8px}#nActions button,#nReload{padding:6px 12px;font-size:13px}#nightApp button:hover{background-color:#345364}#nMap{position:absolute;top:calc(var(--padN) + 48px);right:var(--padN);width:156px;height:156px;border-radius:50%;box-shadow:var(--ns)}
+#nReticle,#nImpact{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:32px;width:32px;display:grid;place-items:center;filter:drop-shadow(0 1px 2px #000)}
+#nReticle b{width:4px;height:4px;background:#fff;border-radius:50%}#nReticle i{position:absolute;inset:2px;border:2px solid #fff;border-radius:50%;mask:conic-gradient(#000 13deg,transparent 13deg 77deg,#000 77deg 103deg,transparent 103deg 167deg,#000 167deg 193deg,transparent 193deg 257deg,#000 257deg 283deg,transparent 283deg 347deg,#000 347deg)}
+#nReticle.aim i{border-color:#ffcd76;inset:4px}#nImpact{color:#ffe397;font-size:35px;line-height:1;opacity:0}
+#nBoss{position:absolute;top:var(--padN);left:50%;transform:translateX(-50%);width:min(31vw,420px);text-align:center;color:#fff8d8;font:600 17px/2 var(--serif);letter-spacing:.09em}
+#nBoss>div:last-child{height:7px;background:#120d1b99}#nBoss i{background:linear-gradient(90deg,#ca5c6c,#ff9c77)}
+#nNotice,#nInteract,#nTip,#nItems{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#nNotice{top:22%;font-size:16px;letter-spacing:.04em;font-weight:600;padding:7px 18px;max-width:66%;border-radius:20px;background:#051327ab;color:#fff4c6}#nNotice:empty{display:none}
+#nInteract{bottom:24%;padding:10px 21px!important;letter-spacing:.03em;font-size:14px;color:#ffe4a2;border-color:#f9d68d}
+#nightApp #nInteract:active{transform:translateX(-50%)}
+#nMeters{bottom:var(--padN);border-left-color:#8ce2cc;width:245px}
+#nRow,#nEnergy{display:flex;align-items:baseline;gap:6px;font-size:12px}#nRow strong{font-size:23px;line-height:1.15}#nBuff{margin-left:auto;color:#fff2a3;font-size:11px}#nEnergy{justify-content:space-between;margin:8px 0 4px;color:#b9eeff}
+.nHP{height:7px;margin-top:6px}.nHP i{background:#83e3ae}.nFuel i{background:#80daff}.nFuel{height:6px}
+#nItems{display:flex;gap:6px;align-items:center;bottom:var(--padN);border-radius:15px;padding:6px}
+#nItems button{width:70px;min-height:51px;display:grid;grid-template-columns:1fr 1fr;gap:0 3px;font-size:11px;padding:4px}
+#nItems em{font-size:20px;font-style:normal;line-height:1}#nItems kbd{font:12px system-ui;color:#e3dfd5;opacity:.75}#nItems b{font-size:14px}#nItems button:nth-child(1) em{color:#ff918c}#nItems button:nth-child(2) em{color:#95e9ff}#nItems button:nth-child(3) em{color:#f9c669}#nItems button:nth-child(4) em{color:#a8edbd}
+#nTip{bottom:calc(var(--padN) + 78px);font-size:13px;text-shadow:0 1px 3px #000,0 0 12px #020d16;padding:4px 12px;background:#05131f9c;border-radius:9px}
+#nFire{display:none}#nReload{position:absolute;right:var(--padN);bottom:var(--padN);color:#f3e4b6}
+#nCurtain{display:grid;place-items:center;overflow-y:auto;touch-action:pan-y!important;background:radial-gradient(ellipse at 50% 40%,#07102244,#040811c4);backdrop-filter:blur(5px);padding:16px}
+#nBrief{text-align:center;background:radial-gradient(circle at 50% 0,#4c3a32 0,transparent 34%),linear-gradient(145deg,#172e3bfa,#081622fa 83%);max-width:100%;width:526px;border:var(--rim);border-radius:25px;padding:26px 36px;box-shadow:inset 0 0 0 5px #ffe6a809,0 6px 20px #07111a51,0 30px 95px #010a14a3;touch-action:pan-y}
+.nEmblem svg{width:80px;height:68px;color:#ffdb92;stroke-width:2;filter:drop-shadow(0 0 9px #ffb84b88)}
+#nBrief small{font-size:12px;color:var(--gold);letter-spacing:.15em;display:block}#nBrief h2{font:700 48px/1.28 var(--serif);letter-spacing:.14em;margin:7px 0 12px;text-indent:.14em}
+#nBrief p{margin:7px auto;color:#e0e6e2;line-height:1.75;max-width:380px}
+#nRoute,#nMenu{display:flex;gap:10px;justify-content:center;align-items:center}#nRoute{color:var(--gold);margin:16px auto;gap:25px;font:600 16px var(--serif)}
+#nKeys{font-size:13px;padding:9px 0;border-block:1px solid #ffdf9c30}#nKeys b{font-weight:600;color:#ffe0ae}#nMenu{margin:20px auto 12px}#nMenu button{background:#acc8d415;border:1px solid #b8cecf4a;padding:10px 18px;min-height:44px}
+#nMenu #nPrimary{background:#f6cf8b;color:#122433;font-weight:700}#nMenu #nPrimary:hover{background:#ffe1ab}#nBrief #nRecord{font-size:11px;letter-spacing:.06em;color:#bad0d4}
+@media(max-width:940px),(pointer:coarse){#nightApp{--padN:14px}#nTip{display:none}#nMeters{width:175px;padding:9px 12px}#nGoal{width:226px;padding:10px 13px}#nItems button{width:49px;min-height:43px}#nMap{width:112px;height:112px}#nFire{position:absolute;display:flex;right:18px;bottom:90px;width:76px;height:76px;border-radius:50%!important;font-weight:bold;font-size:16px;touch-action:none!important}#nInteract{bottom:29%}#nBoss{top:130px;width:42vw}#nNotice{top:27%;font-size:12px}.nHP{height:5px}#nActions button{font-size:11px;padding:5px 8px}#nightEnter{top:calc(var(--pad) + 171px);height:35px;font-size:12px;padding:0 12px}body.nGame #stick{bottom:118px;width:85px;height:85px}}
+@media(max-width:600px){#nChapter{font-size:17px}#nGoal{width:51vw}#nMission{font-size:12px;margin:6px 0}#nMap{top:55px;width:99px;height:99px}#nMeters{width:151px;bottom:86px}#nItems{left:14px;transform:none}#nItems button{width:42px}#nItems kbd{display:none}#nItems em{grid-column:1/3}#nReload{right:12px;bottom:18px}#nFire{bottom:101px}body.nGame #stick{bottom:217px;left:16px}#nBuff{font-size:9px}#nRow strong{font-size:18px}#nInteract{font-size:12px;bottom:37%}#nBrief{padding:16px}#nBrief h2{font-size:36px}#nKeys{font-size:12px}#nRoute{gap:14px;font-size:14px}#nMenu button{padding:9px;font-size:13px}#nMenu{gap:6px;flex-wrap:wrap}.nEmblem svg{height:49px}}
+@media(max-height:540px){#nightEnter{top:105px;height:32px;font-size:12px}#nBrief{padding:14px}#nBrief h2{font-size:28px;margin:4px 0}.nEmblem,#nBrief #nRecord{display:none}#nKeys p{margin:1px;font-size:11px}#nMenu,#nRoute{margin:8px auto}#nMeters{width:150px;padding:7px;bottom:9px}#nMap{width:76px;height:76px;top:47px}#nBoss{top:10px;width:32vw}#nFire{right:16px;bottom:60px;width:54px;height:54px}#nGoal{padding:6px 10px;width:191px}#nChapter{font-size:15px}#nMission,#nCount{margin:4px 0;font-size:11px}#nNotice{top:26%}body.nGame #stick{bottom:97px;height:70px;width:70px}#nTip{display:none}}
+
+@media(max-width:940px){#nNotice{width:max-content;max-width:86vw;letter-spacing:0;padding:6px 11px}#nCount{font:11px/1.4 system-ui;letter-spacing:0;white-space:nowrap}}
+@media(max-width:600px){#nBoss{top:149px;width:41vw;font-size:13px}#nNotice{top:max(197px,26%)}#nCount{font-size:clamp(9px,2.65vw,11px)}#nGoal{padding:10px}#nMission{font-size:clamp(10px,3vw,12px)}}
+@media(max-height:540px){#nBoss{top:9px;width:29vw;font-size:12px}#nNotice{top:28%;font-size:11px}#nItems{bottom:10px}#nCount{font-size:10px}}
+#nBrief{margin:auto}#nCurtain{align-items:safe center}
+
+</style><style>
+/* 移动版 · 使用系统安全边距。默认漫游，进入游戏后才启用游戏按键。 */
+#nCurtain{grid-template-columns:minmax(0,1fr);overscroll-behavior:contain}
+#nBrief{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#nItems em svg{width:19px;height:19px;vertical-align:middle}
+#nFire svg{pointer-events:none}#nFire span{pointer-events:none}
+#nPrefs{display:flex;justify-content:center;gap:10px}
+#nPrefs button{font-size:13px;min-height:44px;padding:0 14px;border:1px solid #bde5e42e;background:#7dadae1c;color:#d8ede9}
+.touchUI{
+ --st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);
+ --lt:max(12px,calc(var(--sl) + 6px));--rt:max(12px,calc(var(--sr) + 6px));
+ --tp:max(10px,calc(var(--st) + 4px));--bt:max(12px,calc(var(--sb) + 5px));
+ --deep:linear-gradient(145deg,#0a2734e8,#071a29db);
+ --shine:0 1px 0 #fff3ce22 inset,0 4px 18px #030f1b50;
+ --rim-m:1px solid #bee0e348;--diam:clamp(84px,26vmin,112px);
+ overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+.touchUI body{overscroll-behavior:none;-webkit-touch-callout:none;touch-action:auto}
+.touchUI #hud,.touchUI #nightApp,.touchUI #tint,.touchUI #world{height:100%;height:100dvh}
+.touchUI button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.touchUI #nightPlay,.touchUI #nightPlay button,.touchUI #world,.touchUI #stick,.touchUI #rise,.touchUI #drop,.touchUI #brake{touch-action:none!important}
+.touchUI #manual,.touchUI #places,.touchUI #nCurtain,.touchUI #proofSide{touch-action:pan-y!important;overscroll-behavior:contain;overflow-y:auto}
+.touchUI #places,.touchUI #manual{z-index:8;max-height:calc(100% - var(--tp) - var(--bt) - 80px);bottom:calc(68px + var(--bt));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - var(--lt) - var(--rt)))}
+.touchUI #manual .row{min-height:44px}
+.touchUI #identity{left:var(--lt);top:var(--tp)}
+.touchUI #identity h1{font-size:26px}
+.touchUI #identity h1 i{font-size:8px}
+.touchUI #tools,.touchUI #seasons,.touchUI #nightEnter{right:var(--rt)}
+.touchUI #tools{top:var(--tp);gap:3px}
+.touchUI #tools button{width:38px;height:38px}
+.touchUI #seasons{top:calc(var(--tp) + 44px)}
+.touchUI #seasons button{height:32px;min-width:42px}
+.touchUI #phaseBar{left:var(--lt);top:calc(var(--tp) + 68px);padding:7px}
+.touchUI #phaseBar #pair{gap:4px}.touchUI #phaseBar button{min-height:34px}
+.touchUI #phaseName{font-size:11px;margin:0 0 4px}
+.touchUI #verifyMap{right:var(--rt);top:calc(var(--tp) + 143px);min-height:38px}
+.touchUI #flat{display:none}
+.touchUI #mapBox{left:var(--lt);top:calc(var(--tp) + 145px);transform:none}
+.touchUI #where{min-height:38px;max-width:149px}
+.touchUI #nightEnter{top:calc(var(--tp) + 92px);height:44px;font-size:14px;padding-inline:15px;gap:5px;box-shadow:0 3px 12px #3111074a,0 1px 0 #ffe5a44f inset}
+.touchUI #hud #mode{bottom:var(--bt);max-width:calc(100vw - var(--lt) - var(--rt));left:50%;right:auto;transform:translateX(-50%)}
+.touchUI #mode button{height:48px}
+.touchUI #rise,.touchUI #drop,.touchUI #brake{right:calc(var(--rt) + 5px)}
+.touchUI #drop,.touchUI #brake{bottom:calc(var(--bt) + 83px)}
+.touchUI #rise{bottom:calc(var(--bt) + 138px)}
+.touchUI #rideInfo{top:auto;bottom:calc(var(--bt) + 61px);left:50%;right:auto;transform:translateX(-50%)}
+.touchUI #stick{left:calc(var(--lt) + 9px);bottom:calc(var(--bt) + 92px);width:var(--diam);height:var(--diam);display:grid;place-items:center}
+.touchUI .phasePin{font-size:10px;pointer-events:none}
+.touchUI #nCurtain{padding:var(--tp) var(--rt) var(--bt) var(--lt);display:flex;align-items:flex-start;background:linear-gradient(0deg,#07121dcc,#0c2a3d7d);backdrop-filter:blur(5px)}
+.touchUI #nBrief{flex:0 0 auto;margin:auto;width:min(432px,100%);padding:20px;border-radius:24px;box-shadow:0 3px 0 #e2b0631a inset,0 12px 44px #020d1c59}
+.touchUI #nBrief h2{font-size:clamp(27px,8vw,40px);line-height:1.22;margin:8px 0 10px}
+.touchUI #nBrief #nRibbon{font-size:11px;letter-spacing:.12em}
+.touchUI #nBrief #nBody{margin:0 auto 10px;line-height:1.67;max-width:29em;font-size:14px}
+.touchUI #nBrief #nRoute{font-size:14px;gap:6%;margin:12px auto}
+.touchUI #nBrief #nKeys{font-size:13px;padding:10px 0;margin-block:10px}
+.touchUI #nKeys p{margin:0;line-height:1.65;color:#d6e8e8}
+.touchUI #nBrief #nMenu{margin:12px auto 8px;display:flex;gap:8px;flex-wrap:wrap}
+.touchUI #nBrief #nMenu button,.touchUI #nPrefs button{padding:0 10px;font-size:13px;flex:1 0 auto;min-height:44px;letter-spacing:0}
+.touchUI #nBrief #nMenu #nPrimary{flex-grow:2;font-weight:750}
+.touchUI #nBrief #nRecord{display:block;letter-spacing:0;margin:0 auto;font-size:11px}
+.touchUI #nightApp{--padN:12px}
+.touchUI #nGoal,.touchUI #nMeters,.touchUI #nItems,.touchUI #nActions button,.touchUI #nReload,.touchUI #nSpeed{background:var(--deep);box-shadow:var(--shine);border:var(--rim-m);backdrop-filter:none}
+.touchUI #nGoal{left:var(--lt);top:var(--tp);width:clamp(159px,24vw,205px);padding:8px 11px;border-radius:5px 13px 13px 5px;border-left:2px solid #f0c77d}
+.touchUI #nChapter{font-size:16px;line-height:1.2;letter-spacing:.05em}
+.touchUI #nMission{font-weight:500;font-size:12px;line-height:1.4;letter-spacing:0;margin:4px 0 6px;white-space:nowrap}
+.touchUI #nTrack{height:3px}.touchUI #nCount{margin-top:4px;font-size:10px;letter-spacing:0}
+.touchUI #nActions{top:var(--tp);right:var(--rt);gap:6px;display:flex}
+.touchUI #nActions button{height:44px;min-width:44px;font-size:12px;padding:0 9px;border-radius:15px}
+.touchUI #nMap{width:clamp(76px,21vmin,110px);height:clamp(76px,21vmin,110px);top:calc(var(--tp) + 52px);right:var(--rt)}
+.touchUI #nMeters{left:var(--lt);width:154px;bottom:var(--bt);padding:6px 10px;border-radius:5px 13px 13px 5px;border-left:2px solid #7ffad4}
+.touchUI #nRow{font-size:10px;line-height:1;gap:5px}.touchUI #nRow strong{font-size:17px}
+.touchUI #nBuff{font-size:10px;white-space:nowrap;letter-spacing:0}
+.touchUI #nEnergy{font-size:10px;margin:4px 0 2px;line-height:1.25}
+.touchUI .nHP,.touchUI .nFuel{height:4px;margin-top:3px}
+.touchUI #nNotice{top:var(--tp);padding:5px 12px;max-width:calc(100vw - 390px - var(--sl) - var(--sr));width:max-content;line-height:1.45;font-size:12px;letter-spacing:0;background:#051526cf}
+.touchUI #nBoss{width:min(250px,33vw);left:50%;top:var(--tp);font-size:14px;line-height:1.5}
+.touchUI #nBoss:not([hidden])~#nNotice{top:calc(var(--tp) + 38px)}
+.touchUI #nTip{display:none}
+.touchUI #nItems{left:50%;bottom:var(--bt);transform:translateX(-50%);gap:4px;border-radius:18px;padding:4px 6px}
+.touchUI #nItems button{width:clamp(46px,6vw,58px);height:51px;min-height:44px;display:grid;grid-template-columns:1fr 14px;gap:0;align-items:center;padding:3px;font-size:10px;color:#fff8e7;background:#cde9eb0b}
+.touchUI #nItems em{grid-column:1/3;font-style:normal;font-size:19px;height:21px}
+.touchUI #nItems em svg{height:21px;width:21px}
+.touchUI #nItems b{font-size:12px}
+.touchUI #nItems kbd{display:none}
+.touchUI #nItems button:active{background:#9ed9bf42}
+.touchUI body.nGame #stick{left:calc(var(--lt) + 16px);bottom:calc(var(--bt) + 76px);width:var(--diam);height:var(--diam);background:radial-gradient(circle,#122d3855 0 43%,#bcece32a 44% 46%,#10202f77 47%);box-shadow:0 0 0 5px #06233537,0 1px 8px #05132640 inset;border:1.5px solid #d0f4f0a1}
+.touchUI body.nGame #thumb{height:39%;width:39%;border:1px solid #f3fff9b8;background:linear-gradient(#dffaf5dc,#8cbcbebd);box-shadow:0 3px 8px #061a2659}
+.touchUI body.nGame #stick.pressing{border-color:#8df3dc}
+.touchUI #nFire,.touchUI #nGas,.touchUI #nReload,.touchUI #nInteract,.touchUI #nSpeed,.touchUI #nSprint{position:absolute;display:flex;align-items:center;justify-content:center;letter-spacing:.04em;min-height:46px}
+.touchUI #nFire,.touchUI #nGas{bottom:calc(var(--bt) + 66px);right:calc(var(--rt) + 20px);border-radius:50%!important;flex-direction:column;gap:1px;width:clamp(76px,21vmin,94px);height:clamp(76px,21vmin,94px);font-size:14px;font-weight:650;color:#ffeab4;border:1.5px solid #ffe3a5;background:radial-gradient(circle at 48% 39%,#225061ef,#09202ef0 65%,#ae8744);box-shadow:0 0 0 4px #e7c07c5c,0 4px 20px #04192266,0 0 0 4px #092236cf inset}
+.touchUI #nFire svg{width:30px;height:30px;stroke-width:2}
+.touchUI #nReload{bottom:var(--bt);right:calc(var(--rt) + 20px);width:clamp(76px,21vmin,94px);border-radius:22px;font:600 13px system-ui}
+.touchUI #nInteract{bottom:calc(var(--bt) + 74px);right:calc(var(--rt) + 40px + clamp(76px,21vmin,94px));left:auto;transform:none!important;width:72px;padding:6px!important;border-radius:22px;font-weight:bold;font-size:15px;background:linear-gradient(#ffe2a5,#f5bd66);color:#17313a;box-shadow:0 3px 18px #28160966}
+.touchUI #nightPlay .pressing{background:#196865ed;box-shadow:0 0 0 4px #7bf8e59c,0 5px 18px #063939c4 inset;color:white}
+.touchUI #nSprint{bottom:calc(var(--bt) + 79px + var(--diam));left:calc(var(--lt) + 16px);width:var(--diam);font-weight:650;font-size:12px;min-height:22px;color:#b1ffe8}
+.touchUI #nSpeed{left:50%;transform:translateX(-50%);bottom:calc(var(--bt) + 72px);border-radius:20px;padding:6px 13px;font-size:12px;font-weight:bold;min-height:32px;white-space:nowrap}
+.touchUI #nightPlay.driving #nFire svg{display:none}
+.touchUI #nightPlay.driving #nFire,.touchUI #nightPlay.driving #nGas{width:72px;height:72px;bottom:var(--bt);right:var(--rt);border-color:#9af8dc;color:#c0ffed;background:#11463de6;box-shadow:0 0 0 3px #67c6b54c,0 4px 12px #0d252859}
+.touchUI #nightPlay.driving #nFire{right:calc(var(--rt) + 86px);background:#5b2424e6;color:#ffe7cf;border-color:#ffada4;box-shadow:0 0 0 3px #db7d704c,0 4px 12px #0d252859}
+.touchUI #nightPlay.driving #nReload{right:var(--rt);width:72px;bottom:calc(var(--bt) + 84px)}
+.touchUI #nightPlay.driving #nInteract{right:calc(var(--rt) + 86px);bottom:calc(var(--bt) + 84px)}
+.touchUI #nightPlay.driving button.pressing{filter:brightness(1.65)}
+@media(max-height:540px) and (orientation:landscape){
+ .touchUI #nBrief{width:min(650px,100%);padding:14px 20px;display:grid;grid-template-columns:1fr 1.25fr;column-gap:16px;row-gap:5px;align-items:center}
+ .touchUI #nBrief .nEmblem,.touchUI #nBrief #nRoute{display:none}
+ .touchUI #nBrief #nRibbon{grid-column:1;grid-row:1;font-size:11px}
+ .touchUI #nBrief h2{grid-column:1;grid-row:2;font-size:clamp(21px,4vw,31px);margin:0}
+ .touchUI #nBrief #nBody{grid-column:1;grid-row:3/5;margin:0;font-size:13px;line-height:1.6}
+ .touchUI #nBrief #nKeys{grid-column:2;grid-row:1/3;margin:0;border-top:none;font-size:12px;line-height:1.45;padding:4px}
+ .touchUI #nBrief #nPrefs{grid-column:2;grid-row:3;gap:5px}
+ .touchUI #nBrief #nMenu{grid-column:2;grid-row:4;gap:5px;margin:0;width:100%}
+ .touchUI #nBrief #nMenu button,.touchUI #nPrefs button{padding:0 6px;font-size:12px}
+ .touchUI #nBrief #nRecord{grid-column:1/3;display:block;margin:6px 0 0}
+ .touchUI #nBrief:has(#nKeys[hidden]) #nMenu{grid-row:2/4}
+ .touchUI #mapBox{top:var(--tp);left:42%;transform:translateX(-50%)}
+ .touchUI #phaseBar{top:calc(var(--tp) + 45px)}
+ .touchUI #nightEnter{top:calc(var(--tp) + 94px)}
+ .touchUI #hud #mode{width:min(54vw,calc(100vw - var(--lt) - var(--rt) - 208px))}
+ .touchUI #hud #mode button{height:40px;font-size:11px}
+ .touchUI #stick{bottom:var(--bt);width:82px;height:82px}
+ .touchUI #drop,.touchUI #brake{bottom:var(--bt)}.touchUI #rise{bottom:calc(var(--bt) + 53px)}
+ .touchUI #rise,.touchUI #drop{width:44px;height:44px}
+ .touchUI #nGoal{width:165px}
+ .touchUI #nGoal #nCount{display:none}
+ .touchUI #nMap{width:70px;height:70px}
+ .touchUI #nSpeed{bottom:calc(var(--bt) + 66px);font-size:11px;min-height:25px}
+}
+@media(orientation:portrait),(min-height:541px) and (max-width:630px){
+ .touchUI #nItems{left:var(--lt);transform:none}
+ .touchUI #nMeters{bottom:calc(var(--bt) + 72px)}
+ .touchUI body.nGame #stick{bottom:calc(var(--bt) + 159px)}
+ .touchUI #nSprint{bottom:calc(var(--bt) + 160px + var(--diam))}
+ .touchUI #nFire{right:calc(var(--rt) + 7px);bottom:calc(var(--bt) + 118px)}
+ .touchUI #nReload{right:calc(var(--rt) + 6px)}
+ .touchUI #nInteract{right:calc(var(--rt) + 8px);bottom:calc(var(--bt) + 57px)}
+ .touchUI #nNotice{top:calc(var(--tp) + 148px);max-width:80vw}
+ .touchUI #nBoss{top:calc(var(--tp) + 88px);width:min(49vw,228px);left:var(--lt);transform:none}
+ .touchUI #nBoss:not([hidden])~#nNotice{top:calc(var(--tp) + 151px)}
+ .touchUI #nightPlay.driving #nItems{left:50%;transform:translateX(-50%)}
+ .touchUI #nightPlay.driving #nSpeed{left:var(--lt);transform:none;bottom:calc(var(--bt) + 145px);width:min(40vw,152px)}
+ .touchUI #nightPlay.driving #nFire,.touchUI #nightPlay.driving #nGas{bottom:calc(var(--bt) + 75px)}
+ .touchUI #nightPlay.driving #nReload,.touchUI #nightPlay.driving #nInteract{bottom:calc(var(--bt) + 160px)}
+ .touchUI body.nGame:has(.driving) #stick{bottom:calc(var(--bt) + 194px)}
+}
+@media(max-width:366px) and (orientation:portrait){
+ .touchUI #tools #full{display:none}.touchUI #tools button{width:33px}
+ .touchUI #seasons button{min-width:35px}
+ .touchUI #seasons svg{display:none}.touchUI #identity small{font-size:9px}
+ .touchUI #nMeters{width:142px;padding:7px}.touchUI #nRow strong{font-size:15px}
+ .touchUI #nItems button{width:43px}
+ .touchUI #nBrief{padding:14px}
+ .touchUI #nBrief #nMenu button{padding:0 7px;font-size:12px}
+ .touchUI #nightPlay.driving #nFire,.touchUI #nightPlay.driving #nGas{width:62px;height:62px}
+ .touchUI #nightPlay.driving #nFire,.touchUI #nightPlay.driving #nInteract{right:calc(var(--rt) + 74px)}
+ .touchUI #nightPlay.driving #nReload,.touchUI #nightPlay.driving #nInteract{width:62px;bottom:calc(var(--bt) + 147px)}
+}
+@media(orientation:landscape) and (max-width:685px){
+ .touchUI #nItems button{width:44px;height:45px}
+ .touchUI #nItems{gap:1px;padding:3px}
+ .touchUI #nMeters{width:145px;padding:6px 7px}
+ .touchUI #nBrief{padding:10px 12px;column-gap:9px}
+ .touchUI #nActions button{padding:0 4px}
+ .touchUI #nGoal{width:152px;padding:6px 8px}
+ .touchUI #nNotice{max-width:34vw;font-size:11px}
+ .touchUI #nGoal #nMission{font-size:11px}
+ .touchUI #nSpeed{padding:4px 6px}
+ .touchUI #nChapter{font-size:14px}
+ .touchUI #nFire,.touchUI #nReload{right:calc(var(--rt) + 7px)}
+ .touchUI #nInteract{right:calc(var(--rt) + 95px);bottom:calc(var(--bt) + 60px);width:60px}
+ .touchUI #nMap{width:60px;height:60px}
+ .touchUI #nBrief #nMenu button{font-size:11.5px}
+ .touchUI #hud #mode button{font-size:10px}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .touchUI #nMap{height:53px;width:53px;top:calc(var(--tp) + 48px)}
+ .touchUI #nFire{width:68px;height:68px;bottom:calc(var(--bt) + 57px)}
+ .touchUI #nSprint{display:none}
+ .touchUI #nNotice{font-size:11px;padding:4px 10px}
+ .touchUI #nightEnter{top:calc(var(--tp) + 87px)}
+ .touchUI #seasons{top:calc(var(--tp) + 41px)}
+ .touchUI #seasons button{height:29px}
+}
+
+@media(orientation:landscape) and (max-height:540px){
+ .touchUI #nItems{left:calc(50% + (var(--sl) - var(--sr)) / 2)}
+ .touchUI #nNotice{max-width:calc(100vw - var(--lt) - var(--rt) - 335px)}
+}
+@media(orientation:landscape) and (max-height:375px){
+ .touchUI #nMap{width:57px;height:57px}
+}
+.touchUI #nBrief button:focus:not(:focus-visible){outline:none}
+.touchUI #nBrief button:hover:not(:active){background-color:transparent}
+.touchUI #nBrief #nMenu #nPrimary{background:#f6cf8b}
+</style><style>/* 守灯夜 · 百灵篇。手机保留一排五个操作位，其他入口在暂停的装备盘中。 */
+#bDrawer{position:absolute;inset:0;pointer-events:auto;display:flex;overflow:auto;touch-action:pan-y;background:radial-gradient(ellipse at 50% 30%,#08233370,#04121ccd);backdrop-filter:blur(6px);padding:var(--tp,18px) var(--rt,18px) var(--bt,18px) var(--lt,18px)}
+#bDrawer article{width:min(820px,100%);margin:auto;border-radius:22px;border:1px solid #f6cf8b70;background:linear-gradient(150deg,#173642f5,#0a1e2bf8 52%,#142936fa);padding:20px;box-shadow:0 15px 36px #04132087}
+#bDrawer header,#bDrawer nav,#bContents button,#bBless button{display:flex;align-items:center}
+#bDrawer header{justify-content:space-between;gap:10px}
+#bDrawer nav{gap:6px;border-radius:15px;padding:3px;background:#04162570}
+#bDrawer header small{font:600 18px/1.2 "Songti SC",serif;letter-spacing:.14em;color:#f5d99b}
+#bDrawer header button{min-height:43px;padding:0 20px;font-size:15px}
+#bDrawer button[aria-pressed=true],#bBless button[aria-pressed=true]{background:#f4d495;color:#102735;border-color:#ffdb93;text-shadow:none}
+#bDrawer #bClose{border:1px solid #ffdda252;color:#ffe8c4}
+#bHint{text-align:center;font-size:13px;color:#e9dab8;margin:13px 0;line-height:1.45}
+#bContents{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#bContents button,#bContents>div,#bBless button{min-width:0;white-space:normal;border:1px solid #dbedf234;background:#23516255;text-align:left;padding:12px 10px;gap:10px;line-height:1.3;border-radius:14px;justify-content:flex-start}
+#bContents button:not(:disabled):hover{border-color:var(--bc);background-color:#32737485;color:#ffefdb}
+#bContents button:not(:disabled):active{background:#458592}
+#bContents button:disabled{opacity:.49}
+#bContents svg,#bSwitch svg,#bPack svg{width:28px;height:28px;flex:none;color:var(--bc,#ffe3a9);filter:drop-shadow(0 0 6px #c3f9ff22);stroke-width:1.55}
+#bContents span{min-width:0}
+#bContents b,#bBless b{font-size:16px;display:block;line-height:1.5}
+#bContents small,#bBless small{display:block;font-size:12px;opacity:.85;line-height:1.55}
+#bContents strong{margin-left:auto;color:var(--bc);font-size:14px;white-space:nowrap}
+#bContents.lore b{color:#ffd98f}
+#bContents.arms{grid-template-columns:repeat(5,minmax(0,1fr))}
+#bContents.arms button{position:relative;flex-direction:column;text-align:center;gap:9px;padding:17px 10px;box-shadow:inset 0 2px var(--bc);background:linear-gradient(0deg,#0e283a,#213942)}
+#bContents.arms button[aria-pressed=true]{background:#234a4f;border:1px solid var(--bc);color:#fff2d1}
+#bContents.arms button[aria-pressed=true]:after{content:"已装备";position:absolute;top:6px;right:6px;font-size:10px;color:var(--bc)}
+#bContents.arms svg{width:46px;height:46px;margin-top:12px}
+#bContents.arms em{font-size:12px;line-height:1.55;color:#c8deda;font-style:normal}
+#bContents.arms small{color:var(--bc);opacity:1}
+#bBless{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px auto}
+#bBless>small{grid-column:1/-1;color:#f2dba8}
+#bBless button{display:block;text-align:center;padding:8px 6px;border-radius:10px;min-height:56px}
+#bBless button b{font-size:14px}
+#bBless small{font-size:11px}
+#bCharge{position:absolute;top:calc(50% + 25px);left:50%;width:92px;height:6px;transform:translateX(-50%);border-radius:5px;overflow:hidden;background:#102331ee;box-shadow:0 0 0 1px #ffd4bb66}
+#bCharge i{display:block;height:100%;background:linear-gradient(90deg,#ff8356,#ffe0a7)}
+#bAllies{position:absolute;left:var(--lt,34px);top:calc(var(--tp,32px) + 131px);background:#08222dbd;color:#a6f4dc;font-size:12px;padding:4px 9px;border-radius:8px}
+#nightApp #nItems [data-use=boots]{display:none}
+#nightApp #nItems #bSwitch,#nightApp #nItems #bPack{display:flex;flex-direction:column;gap:3px;justify-content:center;padding:2px 4px;border-radius:11px;line-height:1.1;background:#e7bd6914;color:#ffe3ae;touch-action:none}
+#nightApp #nItems #bSwitch{color:var(--bc);background:#68bdb727}
+#nightApp #nItems #bSwitch span,#nightApp #nItems #bPack span{font-size:11px}
+#nightApp #nItems #bSwitch svg,#nightApp #nItems #bPack svg{width:23px;height:23px}
+#nItems [data-use=hp] em{color:#ff918c}#nItems [data-use=ice] em{color:#95e9ff}#nItems [data-use=shield] em{color:#f9c669}
+.touchUI #nItems{gap:2px;padding:4px}
+.touchUI #nItems button{min-width:0;width:clamp(43px,5.8vw,56px)}
+.touchUI #nightApp #nItems #bSwitch{width:56px}
+.touchUI #bAllies{top:calc(var(--tp) + 100px);font-size:10px}
+.touchUI #nightPlay:not(.driving) #nFire {border-color:var(--bc);color:var(--bc)}
+@media(orientation:landscape) and (max-height:540px){
+ .touchUI #bAllies{top:calc(var(--tp) + 72px)}
+ .touchUI #nBrief.choosing{display:flex;flex-direction:column;gap:2px;padding:9px 15px}
+ .touchUI #nBrief.choosing #nBody,.touchUI #nBrief.choosing #nRibbon{display:none}
+ .touchUI #nBrief.choosing #bBless{width:100%;margin:6px auto}
+ .touchUI #nBrief.choosing #nMenu{width:100%;max-width:370px}
+ #bDrawer article{padding:10px 12px}#bDrawer header small{font-size:15px;letter-spacing:0}
+ #bDrawer header button{padding:0 14px;font-size:13px}#bHint{margin:5px 0 9px;font-size:12px}
+ #bContents{gap:6px}#bContents button,#bContents>div{padding:6px 8px;gap:6px}
+ #bContents b{font-size:14px}#bContents small{font-size:11px}
+ #bContents.arms button{padding:10px 6px;gap:4px}
+ #bContents.arms svg{height:32px;width:32px}
+ #bContents.arms em{font-size:11px;line-height:1.4}
+ #bContents.bag svg{width:20px;height:20px}
+}
+@media(max-width:540px),(orientation:portrait) and (max-width:780px){
+ #bDrawer article{padding:12px}
+ #bDrawer header small{display:none}
+ #bDrawer header button{padding:0 10px;font-size:13px}
+ #bContents.arms{grid-template-columns:1fr;gap:6px}
+ #bContents.arms button{display:grid;grid-template-columns:34px 78px 1fr;gap:7px;text-align:left;align-items:center;padding:11px 7px}
+ #bContents.arms svg{width:29px;height:29px;margin:0}
+ #bContents.arms b{font-size:14px}
+ #bContents.arms em,#bContents small{font-size:11px;line-height:1.4}
+ #bContents.arms button[aria-pressed=true]:after{display:none}
+ #bContents.bag,#bContents.lore{grid-template-columns:1fr 1fr;gap:6px}
+ #bContents.bag button,#bContents.lore>div{padding:9px 7px;gap:5px}
+ #bContents.bag svg{width:19px;height:19px}#bContents.bag b{font-size:13px}
+}
+@media(max-width:690px) and (orientation:landscape),(max-width:390px) and (orientation:portrait){
+ .touchUI #nItems button{width:40px}
+ .touchUI #nightApp #nItems #bSwitch{width:48px}
+ .touchUI #nightApp #nItems #bSwitch span{font-size:10px}
+}
+@media(max-width:345px) and (orientation:portrait){
+ .touchUI #nItems{padding-inline:2px;gap:0}
+ .touchUI #nItems button{width:39px}
+ .touchUI #nReload{width:66px;right:var(--rt)}
+ #bContents.arms button{grid-template-columns:24px 70px 1fr;padding:8px 5px}
+ #bContents.bag svg{display:none}
+}
+
+#nightApp #nBrief #bBless button[aria-pressed=true] small{color:#203238;opacity:1}
+#nBrief #bBless button small{letter-spacing:0}
+#nightApp #bSwitch svg,#nightApp #bPack svg{pointer-events:none}
+
+.touchUI #nBrief #nHeading{font-size:clamp(21px,6.8vw,32px);letter-spacing:.06em;white-space:nowrap}
+@media(max-height:540px) and (orientation:landscape){.touchUI #nBrief #nHeading{font-size:clamp(18px,3.1vw,26px)}}
+@media(max-height:360px) and (orientation:landscape){.touchUI #bDrawer article{padding-block:7px}.touchUI #bContents.lore>div{padding:5px 8px}.touchUI #bContents.lore small{line-height:1.28}}</style><style>#nightPlay #nJump{pointer-events:auto;position:absolute;right:calc(var(--padN) + 92px);bottom:var(--padN);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 9px;min-height:42px;border-radius:18px;color:#b8f7f0;background:linear-gradient(160deg,#1a4449ec,#0c2433eb);border:1px solid #96eee58c;box-shadow:inset 0 1px 2px #fff2,0 3px 12px #030d193d;font:600 13px system-ui;touch-action:none!important}
+#nightPlay #nJump[hidden]{display:none!important}
+#nJump svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#nightPlay #nJump.aloft{transform:translateY(-3px);color:#093038;background:#a0fff0}
+#nightPlay #nJump.cue{color:#321c09;background:#ffd882;box-shadow:0 0 16px #ffb755a6}
+#nightPlay #nBoss{font-variant-numeric:tabular-nums;letter-spacing:.025em;white-space:nowrap;text-shadow:0 2px 4px #000,0 0 10px #000}
+#nightPlay #nBoss i{background:linear-gradient(90deg,var(--crest),#fff1b5);transition:width .15s linear}
+#nightPlay #nBossTitle{color:var(--crest)}
+#nRoute span:last-child{flex-grow:1.3}
+.touchUI #nightPlay #nJump{right:calc(var(--rt) + 32px + clamp(76px,21vmin,94px));bottom:var(--bt);width:55px;height:48px;border-radius:22px;padding:0;flex-direction:column;gap:1px;font-size:12px}
+@media(orientation:portrait){
+ .touchUI #nightPlay #nJump{right:calc(var(--rt) + 23px + clamp(76px,21vmin,94px));bottom:calc(var(--bt) + 141px);width:54px;height:54px;border-radius:50%}
+}
+@media(orientation:landscape) and (max-width:700px){
+ .touchUI #nightPlay #nJump{right:calc(var(--rt) + 94px);width:46px;height:44px}
+ .touchUI #nightPlay #nBoss{font-size:12px}
+}
+@media(max-width:360px){
+ #nBrief #nRoute{font-size:11px;letter-spacing:0;gap:2px}
+ .touchUI #nightPlay #nBoss{font-size:12px}
+}</style></head><body>
+<canvas id="world" tabindex="0" aria-label="后山店第一人称三维场景"></canvas>
+<div id="tint"></div>
+<main id="hud">
+<header id="identity"><small>浙江 · 东阳 · 湖溪镇</small><h1>后山店<i>四季漫游</i></h1></header>
+<div id="compass"><strong id="bearing">西北　315°</strong><div id="ruler"></div></div>
+<nav id="tools">
+<button class="glass" aria-label="拍照" title="在当前位置拍照 P" id="snap"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button class="glass" aria-label="环境声" title="环境声" id="audio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Z"/><path id="mute" d="m16 10 5 5m0-5-5 5"/><path id="tunes" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+<button class="glass" aria-label="回到全景" title="回到全景 R" id="home"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/></svg></button>
+<button class="glass" aria-label="全屏" title="全屏" id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button class="glass" aria-label="操作说明" title="操作说明" id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.5Q12 12 12 14m0 3v.1"/></svg></button>
+</nav>
+<button class="glass" id="verifyMap" title="全村对照与标注 J"><svg viewBox="0 0 24 24"><path d="m2.5 5 6-2 7 2 6-2v16l-6 2-7-2-6 2zM8.5 3v16M15.5 5v16"/></svg>核对标注 <b>J</b></button>
+<div id="mapBox">
+<button id="mapBtn" aria-label="打开游览地点"><canvas id="mini" width="320" height="320"></canvas></button>
+<button class="glass" id="where" title="选择游览地点"><svg viewBox="0 0 24 24"><path d="M12 22c-10-10-10-19 0-19s10 9 0 19Z"/><circle cx="12" cy="10" r="3"/></svg><span id="nowplace">游览地点</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+</div>
+<div id="tips"><div id="alt"></div><div id="guide"><b>W A S D</b> 移动　拖动环顾<br><b>E / Q</b> 升降　双击地面落地</div></div>
+<nav id="seasons" aria-label="季节" class="glass">
+<button data-season="0" title="春 · 花开" aria-label="春天"><svg viewBox="0 0 24 24"><path d="M12 8C4 0 1 10 8 12c-7 3 0 12 4 4 4 8 11-1 4-4 7-2 4-12-4-4Z"/><circle cx="12" cy="12" r="2"/></svg>春</button>
+<button data-season="1" title="夏 · 青稻" aria-label="夏天"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>夏</button>
+<button data-season="2" title="秋 · 稻熟" aria-label="秋天"><svg viewBox="0 0 24 24"><path d="M4 21 17 8M8 17C-2 6 17 6 20 3c-1 8-1 20-12 14Zm3-3 .5-4.7M12.5 12.5h4"/></svg>秋</button>
+<button data-season="3" title="冬 · 初雪" aria-label="冬天"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10.7 7.5 9l-1-3.6m11 13.2-1-3.6 3.5-1.7M4 13.3 7.5 15l-1 3.6m11-13.2-1 3.6 3.5 1.7"/></svg>冬</button>
+</nav>
+<button id="brake" hidden class="glass">刹车</button><div class="glass" id="rideInfo" hidden></div>
+<nav class="glass" id="mode">
+<button id="fly" title="自由飞行 F"><svg viewBox="0 0 24 24"><path d="M2 9 22 2l-7 20-3-9L2 9Zm10 4L22 2"/></svg>飞行</button>
+<button id="walk" title="落到附近地面 F"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="m4 13 2-4 6-2-1 7 4 3 1 5m-5-8-3 5-4 2m8-14 4 4 4 1"/></svg>步行</button>
+<button id="bike" title="自行车 B"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8 4 8H5m8 0 4-8H9L8 6M6 6h5m8 10L16 5h3"/></svg>自行车</button>
+<button id="scooter" title="电动车 V"><svg viewBox="0 0 24 24"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M1.5 14.5Q3 10 9 11l2 4h3l3-6m2 8L16 5h-3M4 9h5M18 7h3"/></svg>电动车</button>
+<button id="car" title="小汽车 C"><svg viewBox="0 0 24 24"><path d="M3 10 5.6 5h12.8l2.6 5m-17 0h16q2 0 2 3v5H2v-5q0-3 2-3Zm1 4h3m8 0h3M4 18v2h2v-2m12 0v2h2v-2"/></svg>汽车</button>
+<button id="tour" title="自动沿西郭线漫游"><svg viewBox="0 0 24 24"><path d="M9 5 3 8v13l6-3 6 3 6-3V5l-6 3-6-3Zm0 0v13m6-10v13"/></svg>沿路游览</button>
+</nav>
+<section id="places" class="glass" hidden><h2>去哪里</h2><button class="close" aria-label="关闭地点">×</button><button class="place" id="roam"><strong>穿巷游览　G</strong><span>自动游览 615 m　→</span></button>
+<div id="mapLayers" role="group" aria-label="切换地图底图"><button aria-pressed="true">村庄</button><button aria-pressed="false">11 月影像</button><button aria-pressed="false">路网叠加</button></div>
+<canvas id="atlas" width="1000" height="660" aria-label="上北下南，点按图中位置落地"></canvas>
+<div id="mapNote" hidden>2026.11.30　·　Sentinel-2　·　10 米分辨率<br>可辨村庄和田块，窄巷为模型推演</div>
+<div class="legend" id="mapLegend"><em>●</em> 西郭线　<u>━</u> 影像辅助　<i>━</i> 推演　·　点图落地</div>
+<div id="list"></div></section>
+<section id="manual" class="glass" hidden><h2>游览手册</h2><button class="close" aria-label="关闭说明">×</button>
+<p>按 K 切换村北原版与六段推演，浏览器重载并尽量恢复视角。先保存正在输入的备注。标记仅供定位，点击「标记」可隐藏。按 M 可直达排屋、门前巷口和水域核查点。按 0 到三角塘北岸。按 J 查看 17 处核对记录，切换六段推演与村内校正两版。选点后可点「俯瞰此处」垂直看模型，或手动打开 Google 地球或 Esri 高清图，仅发送坐标。点击缺失的位置，选类别，填写备注后点「添加标注」。导出 JSON 可在其他电脑重新导入。右上角切换春夏秋冬。按 B 骑单车、V 骑电动车、C 开汽车、X 下车。W 前进，S 减速倒车，A / D 转向，空格刹车。自动游览中也能换车，汽车进不去的巷子可换两轮车。</p><p>按住鼠标左键拖动环顾，WASD 或方向键移动，Shift 加速。飞行时按 E 上升、Q 下降，滚轮前后飞。双击地面可直接落到附近的空地。F 在飞行与步行间切换。</p>
+<p>点地图或按 M 选择地点，切换影像或路网叠加，点局部图可以直接落地。按 G 自动穿巷，沿西郭线可选下方「沿路游览」。沿路游览时仍可转头，按移动键接管。数字键 1 至 9 可直达九个地点。手机用左侧摇杆移动，右侧滑动环顾。步行时滚轮拉近，按 P 拍摄当前画面。按 R 回到全景，H 隐藏或显示界面。</p>
+<button id="openFlat" class="row">平面对照 <span>↗</span></button><button id="hideui" class="row">隐藏界面，单击恢复<span>↗</span></button>
+<button id="quality" class="row">画质<span id="qualityName">高清</span></button>
+<p>东村、西村及周边约 4.32 平方公里。穿村主路有公开线位。青色田路参考 2026 年多期影像。田路细节、白色小巷、房屋分户、招牌、院落、树木和远景植被为艺术推演，游览限于室外。水岸与支巷的边界由既有资料估计，西南田塘可能包含季节积水。未实测村界。</p>
+<small>非商业展示　·　© GeoNames、OpenStreetMap 贡献者、Overture Maps Foundation（ODbL）及 Shi 等东亚建筑数据、GlobalBuildingAtlas（CC BY-NC 4.0）、Copernicus DEM、Sentinel-2、ESA WorldCover、Poly Haven。Contains modified Copernicus Sentinel data (2026). </small></section>
+<section id="stick"><i id="thumb"></i></section>
+<button id="rise" class="glass" aria-label="上升">↑</button><button id="drop" class="glass" aria-label="下降">↓</button>
+<div class="glass" id="toast" role="status"></div>
+</main><div id="photo" hidden><img id="capture" alt="后山店漫游照片"/><div><button id="back">返回漫游</button><a download="后山店.jpg" id="save">保存照片</a></div></div><button id="nightEnter" title="开启守灯夜 · 游戏模式"><svg viewBox="0 0 24 24"><path d="M8 4h8M9 18h6M12 2v2M12 18v4M5 11Q5 4 12 4T19 11Q19 18 12 18T5 11M9 11Q9 4 12 4T15 11Q15 18 12 18T9 11M5 11h14"/></svg>游戏模式</button>
+<div id="nightApp" hidden>
+ <div id="nightPlay">
+  <div id="nHaze"></div>
+  <canvas id="symbols" aria-hidden="true"></canvas>
+  <div id="nGoal" class="nPlate"><div id="nChapter"></div><div id="nMission"></div><div id="nTrack"><i></i></div><div id="nCount"></div></div>
+  <div id="nActions"><button id="nSound" aria-label="切换游戏声音">音效开</button><button id="nPause" aria-label="暂停游戏">Ⅱ 暂停</button></div>
+  <canvas id="nMap" width="340" height="340"></canvas>
+  <div id="nBoss"><div id="nBossTitle"></div><div><i></i></div></div>
+  <div id="nReticle"><b></b><i></i></div><div id="nImpact">✦</div>
+  <div id="nNotice" role="status"></div>
+  <button id="nInteract"></button>
+  <div id="nMeters" class="nPlate"><div id="nRow"><strong id="nLives">100</strong><span>生命</span><b id="nBuff"></b></div><div class="nHP"><i></i></div><div id="nEnergy"><span>灯芯能量</span><b></b></div><div class="nFuel"><i></i></div></div>
+  <div id="nItems"><button id="bSwitch" title="点按快切，长按选法器"></button><button data-use="hp"><kbd>1</kbd><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z" fill="currentColor"/></svg></em><span>回血</span><b>1</b></button><button data-use="ice"><kbd>2</kbd><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M2.5 6.5l19 11m0-11-19 11M8.5 3 12 6l3.5-3M8.5 21l3.5-3 3.5 3M3 11l4-2-1-4m15 8-4 2 1 4M3 13l4 2-1 4m15-8-4-2 1-4"/></svg></em><span>冰霜</span><b>1</b></button><button data-use="shield"><kbd>3</kbd><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4v6c0 4-4 8-9 10-5-2-9-6-9-10V6Z"/><path d="M12 7v9m-4-5h8"/></svg></em><span>护盾</span><b>1</b></button><button data-use="boots"><kbd>4</kbd><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l5 7-5 7H3l5-7Zm11 0 6 7-6 7"/></svg></em><span>疾行</span><b>1</b></button><button id="bPack" aria-label="行囊和图鉴"></button></div>
+  <div id="bCharge" hidden><i></i></div><div id="bAllies" hidden></div><div id="nTip"></div><button id="nFire" aria-label="按住发射并滑动瞄准"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><path d="M18 1v10m0 14v10M1 18h10m14 0h10"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg><span id="nShootLabel">发射</span></button>
+  <button id="nJump" aria-label="跳跃" title="跳跃 · 空格"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 12 4 20 12M12 5v12M5 21h14"/></svg><span>跳跃</span></button><button id="nReload">充能 R</button><button id="nGas" hidden>油门</button>
+  <div id="nSpeed" hidden></div><div id="nSprint" hidden>奔跑</div>
+ </div>
+ <section id="bDrawer" role="dialog" aria-modal="true" aria-label="法器和行囊" hidden>
+ <article><header><small>守灯夜 · 三境篇</small>
+ <nav><button data-tab="arms">法器</button><button data-tab="bag">行囊</button><button data-tab="lore">图鉴</button></nav>
+ <button id="bClose" aria-label="收起并继续游戏">返回</button></header>
+ <p id="bHint"></p><div id="bContents"></div></article>
+ </section>
+ <div id="nCurtain" hidden>
+ <div id="nBrief" role="dialog" aria-labelledby="nHeading" aria-modal="true">
+  <div class="nEmblem"><svg viewBox="0 0 100 85"><path d="M41 12H59M41 65H59M50 12V2M50 65v17M45 71v8M55 71v8M18 41Q20 20 44 16H56Q80 20 82 41Q80 62 56 62H44Q20 62 18 41M21 33H79M21 49H79M45 16Q23 38 45 62M55 16Q77 38 55 62M50 16V62M6 41h7M87 41h7"/></svg></div>
+  <small id="nRibbon"></small><h2 id="nHeading"></h2><p id="nBody"></p>
+  <div id="nRoute"><span>壹　鼓兽</span><span>贰　蔓灯妖</span><span>叁　镜狐王 · 雾王</span></div>
+  <div id="nKeys"><p><b>WASD</b> 移动　<b>Shift</b> 跑动　<b>空格</b> 跳跃　<b>拖动</b> 转向</p><p><b>左键 / F</b> 发射　<b>R</b> 充能　<b>1–8</b> 道具</p><p><b>E</b> 点灯或上车　<b>X</b> 下车　<b>Esc</b> 暂停</p><p><b>Q</b> 快切　<b>Tab</b> 法器　<b>B</b> 行囊 / 图鉴　<b>L</b> 锁定</p></div>
+  <div id="nPrefs" hidden><button id="nQuality">画质 · 流畅</button><button id="nSense">转向 · 标准</button></div>
+  <div id="bBless" hidden></div><div id="nMenu"><button id="nPrimary"></button><button id="nReset">重试本关</button><button id="nExit">返回漫游</button></div>
+  <small id="nRecord"></small>
+ </div></div>
+</div>
+
+<div id="loading"><b>走进后山店</b><span id="loadingText">正在准备四时风物与村巷</span></div>
+<style>
+#gate svg.hills{display:block;max-width:none;max-height:none;fill:initial;stroke:none}#gate span.chop{max-width:none}#gate span.chop:before{content:none}
+
+#gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(ellipse at 68% 65%,#5a6c7c 0%,#273d53 39%,#0a2032 74%,#071524 100%);overflow:hidden;color:#ffe8b8;font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;touch-action:manipulation;pointer-events:auto;isolation:isolate}
+#gate[hidden],#gate [hidden]{display:none!important}
+#gate .hills{position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+#gate .sky{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#030f1e22,transparent 75%,#03122199)}
+#gate article{position:relative;text-align:center;width:min(88vw,440px);margin-top:-3vh;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
+#gate .by{font:600 13px/1.5 "Songti SC","STSong",serif;letter-spacing:.42em;color:#ffe4ac;text-shadow:0 2px 6px #050d14}
+#gate h1{display:flex;align-items:center;justify-content:center;gap:.09em;margin:14px 0 8px;font:700 clamp(52px,16vmin,88px)/1.2 "STKaiti","Kaiti SC","Songti SC",serif;letter-spacing:.065em;text-shadow:0 3px 21px #081a2d;color:#fff4d3}
+#gate .chop{writing-mode:vertical-rl;letter-spacing:.18em;font:500 14px/1.2 "STSong","Songti SC",serif;padding:7px 4px 4px;border:1px solid #ffcd96;outline:2px solid #9b382f;border-radius:3px;background:#a94031;color:#ffebc2;transform:rotate(4deg);text-shadow:none}
+#gate .sub{font-size:13px;letter-spacing:.24em;color:#feedae;margin-bottom:4.4vh;text-shadow:0 2px 5px #021223}
+#gate #choices{display:flex;align-items:center;gap:10px;justify-content:center}
+#gate button{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:0 22px;height:49px;border-radius:25px;border:1px solid #ffdf9eae;color:#ffe8c7;background:#0a2034dd;box-shadow:0 6px 18px #050e1f55;touch-action:manipulation;font:600 16px system-ui;letter-spacing:.07em}
+#gate button.main{background:linear-gradient(#ffe6b3,#edb863);border-color:#fff0d2;color:#452718}
+#gate button:active{transform:scale(.96)}
+#gate #grow{display:block;position:relative;height:4px;background:#061b2a91;width:225px;overflow:hidden;border-radius:4px;margin:10px auto}
+#gate #grow i{height:100%;background:#ffd694;display:block;transform-origin:left;transform:scaleX(0);border-radius:4px;transition:transform .15s}
+#gate #say,#gate #hint{font-size:13px;letter-spacing:.08em;color:#fff1ce;line-height:1.6;text-shadow:0 1px 3px #051124;margin:5px auto 0}
+#gate #hint{font-size:12px;color:#f9eac7;margin-top:15px}
+#gate #trouble{max-width:330px;padding:14px 17px;background:#091d31e6;border:1px solid #b58f6177;border-radius:16px}
+#gate #trouble p{margin:0 0 12px;color:#ffebc8;font-size:14px;line-height:1.7}
+#gate #trouble button{font-size:13px;height:41px;min-width:0;padding:0 14px}
+#gate footer{position:absolute;bottom:calc(15px + env(safe-area-inset-bottom));color:#a5bbc2;font-size:11px;letter-spacing:.24em}
+#gate .lamp{animation:sway 5s ease-in-out infinite alternate;transform-origin:top center;transform-box:fill-box}
+@keyframes sway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+@media(max-height:490px){#gate article{margin:0}#gate h1{margin:6px 0;font-size:clamp(38px,14vh,65px)}#gate footer{display:none}#gate .sub{margin-bottom:4vh}#gate #hint{margin-top:8px}#gate.error .by,#gate.error .sub{display:none}#gate.error h1{font-size:32px}#gate .chop{font-size:11px}}
+@media(max-width:345px){#gate button{padding:0 14px;min-width:108px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#gate .lamp{animation:none}}
+#phaseBar,#flat,#openFlat,#verifyMap,#proofOpen,.pin3{display:none!important}
+</style>
+<section id="gate" aria-label="后山店守灯夜">
+<svg class="hills" viewBox="0 0 1200 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="moonShine"><stop stop-color="#ffebb6" stop-opacity=".43"/><stop offset="1" stop-color="#fff7cb" stop-opacity="0"/></radialGradient>
+<linearGradient id="skyhill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#255162"/><stop offset="1" stop-color="#163848"/></linearGradient>
+<radialGradient id="lampgold"><stop stop-color="#fff8b3"/><stop offset=".55" stop-color="#ffb34b"/><stop offset="1" stop-color="#d34830"/></radialGradient>
+<g id="house"><path fill="#183043" d="M0 0H135V115H0Z"/><path fill="#0c2336" d="M-20 11Q17 1 30-35H99Q119 0 154 12L139 17H-7Z"/><path fill="none" stroke="#587174" stroke-width="3" d="M-21 10Q17 1 30-35H99Q118-1 155 11"/><path fill="#f3bb6b" d="M23 38h8v22h-8zm11 0h8v22h-8zm54 0h8v22h-8zm11 0h8v22h-8z"/><path stroke="#071928" stroke-width="5" d="M7 18v95M127 18v95M0 72h135"/></g>
+<g id="silk"><path stroke="#f9b762" stroke-width="2" d="M0 0v120m0 67v40"/><ellipse cy="150" rx="37" ry="39" fill="url(#lampgold)"/><ellipse cy="150" rx="20" ry="39" stroke="#bc5533" stroke-width="2" fill="none"/><path d="M0 114v73" stroke="#b56937"/><path d="M-17 115h34m-34 69h34" stroke="#ffd488" stroke-width="7"/><path d="M0 208v30" stroke="#e86942" stroke-width="7"/></g>
+</defs>
+<circle cx="706" cy="183" r="186" fill="url(#moonShine)"/><circle cx="706" cy="183" r="42" fill="#fff1c6"/>
+<g stroke="#f5d999" stroke-width="2" opacity=".46"><path d="M695 202h97m-80 6h59m-321 20h83m-61 6h91M228 300h132m-50 8h68"/></g>
+<path d="M0 345L134 301l91 96 42-21 111 83 26-24 128 103 173-72 36 15 149-93 46 9 96-88 193 36v500H0Z" fill="url(#skyhill)"/>
+<path d="M0 400l65-42 180 98 168 30 127 106 188-77 28 6 44-20 100-13 25-42 120-24 155-60v490H0Z" fill="#18394c"/>
+<g opacity=".86"><use href="#house" transform="translate(218 589) scale(1.45)"/><use href="#house" transform="translate(759 592) scale(1.2)"/><use href="#house" transform="translate(393 645) scale(1.2)"/><use href="#house" transform="translate(585 666) scale(.92)"/><use href="#house" transform="translate(637 681) scale(1.08)"/></g>
+<use href="#house" transform="translate(50 675) scale(2.3)"/><use href="#house" transform="translate(850 630) scale(2.6)"/>
+<path d="M0 705q146-13 310 15t207 45l164-16 89-29 424-6v155H0Z" fill="#081c2d"/>
+<path d="M0 46Q232 133 415 37M760 29q207 87 440-9" fill="none" stroke="#bc8650" stroke-width="2"/>
+<g class="lamp"><use href="#silk" transform="translate(336 71) scale(.63)"/><use href="#silk" transform="translate(439 -10) scale(.81)"/><use href="#silk" transform="translate(849 58) scale(.54)"/><use href="#silk" transform="translate(946 69) scale(.81)"/></g>
+<g fill="#ffcf83"><circle cx="443" cy="538" r="3"/><circle cx="736" cy="625" r="2"/><circle cx="358" cy="435" r="2"/><circle cx="510" cy="647" r="2"/><circle cx="613" cy="162" r="1.8"/><circle cx="738" cy="109" r="2.1"/><circle cx="587" cy="102" r="1.8"/><circle cx="818" cy="440" r="2"/><circle cx="787" cy="339" r="2.5"/><circle cx="442" cy="263" r="1.8"/></g>
+</svg>
+<div class="sky"></div>
+<article><div class="by">东阳 · 后山店</div><h1>守灯夜<span class="chop">三境篇</span></h1>
+<div class="sub">三盏灯，守一夜，等天明</div>
+<div id="entering" role="status"><div id="grow"><i></i></div><div id="say">正在准备村庄…</div></div>
+<div id="choices" hidden><button class="main" id="playNow">开始守灯</button><button id="roamNow">漫游村庄</button></div>
+<div id="trouble" hidden role="alert"><p id="why"></p><button id="again" class="main">重新加载</button> <button id="copyLink">复制游戏链接</button></div>
+<div id="hint">建议横屏游玩</div></article>
+<footer>单人游戏　·　浙江东阳</footer>
+<noscript>请在支持 JavaScript 与 WebGL 的浏览器中打开。</noscript>
+</section>
+<script>// 分享入口只读取本站发布的固定资源，不读取分享链接里的参数。
+(function(){
+'use strict';
+var el=function(id){return document.getElementById(id)},gate=el('gate'),state='boot',loaded=[],params=[["village-8ea6af3c0e.json",3251882],["terrain-7a0bb0395c.json",3271720],["water-9abb2fe1c7.json",2885633],["roads-9a51896371.json",3937626],["details-3d37783072.json",1113754],["textures-d2376d7466.json",3258712]],pack={},running=[],total=0,wait=0;
+var wx=/MicroMessenger/i.test(navigator.userAgent);
+var browserTip=wx?'点微信右上角「…」，选择在浏览器打开。':'请在新版 Safari 或 Chrome 中打开。';
+var problem='游戏资源加载中断，请检查网络后重试。';
+var graphics='当前窗口未能启动 3D 画面。';
+function stop(msg){
+ if(state==='error')return;
+ state='error';clearTimeout(wait);
+ running.forEach(function(x){if(x.readyState!==4)x.abort()});
+ gate.hidden=false;gate.classList.add('error');el('trouble').hidden=false;el('choices').hidden=el('entering').hidden=true;
+ el('why').textContent=msg+browserTip;el('hint').textContent='';el('world').style.visibility='hidden';
+}
+el('again').onclick=function(){location.reload()};
+el('copyLink').onclick=function(){
+ var url=location.origin+location.pathname;
+ function show(){el('hint').textContent=url;el('hint').style.cssText='user-select:text;-webkit-user-select:text;word-break:break-all'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){el('hint').textContent='链接已复制'},show);else show()
+};
+window.gameFailure=function(e){console.error(e);stop(graphics)};
+window.addEventListener('error',function(e){if(state==='boot'||state==='build')stop(graphics)});
+el('world').addEventListener('webglcontextlost',function(e){e.preventDefault();stop('3D 画面已中断，请重新加载。')},false);
+function ready(){
+ if(state!=='build')return;
+ clearTimeout(wait);state='ready';el('choices').hidden=false;el('entering').hidden=true;
+ el('hint').textContent=navigator.maxTouchPoints?'左手移动 · 右手瞄准 · 建议横屏':'WASD 移动 · 拖动转向 · 空格跳跃';
+}
+window.villageReady=ready;
+function enter(play){
+ if(state!=='ready')return;
+ state='playing';gate.hidden=true;
+ if(play){el('nightEnter').click();if(!el('nCurtain').hidden)el('nPrimary').click()}
+ else el('world').focus()
+}
+el('playNow').onclick=function(){enter(true)};
+el('roamNow').onclick=function(){enter(false)};
+if(!window.WebGLRenderingContext&&!window.WebGL2RenderingContext){stop(graphics);return}
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){return this[i>=0?i:this.length+i]},configurable:true});
+if(!Image.prototype.decode)Image.prototype.decode=function(){var im=this;return new Promise(function(ok,fail){if(im.complete)return im.naturalWidth?ok():fail();im.onload=ok;im.onerror=fail})};
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+ r=Math.min(Number(r)||0, w/2, h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()
+};
+var count=0;
+function update(){
+ var sum=loaded.reduce(function(a,b){return a+b},0),p=Math.min(Math.floor(sum*100/total),99);
+ el('grow').firstElementChild.style.transform='scaleX('+(p/100)+')';
+ el('say').textContent='载入山村  '+p+'%';
+}
+function build(){
+ if(state!=='boot')return;
+ state='build';el('say').textContent='点亮街灯，准备入村…';el('grow').firstElementChild.style.transform='scaleX(1)';
+ window.villageParts=pack;pack=null;running=[];
+ var script=document.createElement('script');script.src="festival-6957f45e37.js";script.onerror=function(){stop(problem)};
+ wait=setTimeout(function(){if(document.hidden)return;stop('场景准备超时。')},100000);document.body.appendChild(script)
+}
+params.forEach(function(f,i){loaded[i]=0;total+=f[1]});
+params.forEach(function(f,i){
+ var req=new XMLHttpRequest();running.push(req);
+ req.open('GET',f[0]);req.timeout=120000;
+ req.onprogress=function(e){loaded[i]=Math.min(e.loaded,f[1]);update()};
+ req.onerror=req.ontimeout=function(){stop(problem)};
+ req.onload=function(){
+  if(state!=='boot')return;
+  if(req.status!==200){stop(problem);return}
+  try{var obj=JSON.parse(req.responseText);Object.keys(obj).forEach(function(k){pack[k]=obj[k]})}catch(e){stop(problem);return}
+  loaded[i]=f[1];update();if(++count===params.length)build()
+ };
+ req.send()
+});
+})();
+</script></body></html>
